@@ -5,7 +5,7 @@ Keepsy is an interactive iOS application built with SwiftUI that gamifies museum
 ## Tech Stack
 - **Framework:** SwiftUI (with the modern Observation framework)
 - **AR/3D:** ARKit (Image Tracking), SceneKit (3D Pack Opening), Metal (Custom Shaders)
-- **Backend:** Firebase Firestore (Metadata), AWS S3 (Images)
+- **Backend:** Firebase Firestore (metadata), Cloudflare R2 (images)
 - **Persistence:** UserDefaults (Game state, collection progress), local disk storage (Image cache)
 
 ## Architecture & Data Flow
@@ -15,7 +15,7 @@ Keepsy is an interactive iOS application built with SwiftUI that gamifies museum
 - **Navigation:** Purely state-driven via the `ActiveView` enum in `ContentView`.
 
 ### Networking & Assets
-- **NetworkService:** Fetches artwork metadata from Firestore. It triggers background downloads of high-resolution images from S3 to the device's `Documents/Artworks/` directory.
+- **NetworkService:** Fetches artwork metadata from Firestore. It triggers background downloads of high-resolution images from R2 to the device's `Documents/Artworks/` directory.
 - **AR Pipeline:** Dynamically builds `ARReferenceImage` objects from local disk images. It uses `CGImageSource` to bake EXIF rotation and downsample images for optimal ARKit performance.
 
 ### Gameplay Lifecycle

@@ -19,7 +19,7 @@ No unit tests exist. Verify changes by running on a physical device.
 Keepsy is an iOS app (SwiftUI) where users open card packs of museum artworks and unlock them by scanning the real painting with the camera (ARKit image tracking).
 
 **Data flow:**
-1. `NetworkService` fetches artwork metadata from **Firebase Firestore** and downloads images from **AWS S3** to the local `Documents/Artworks/` directory.
+1. `NetworkService` fetches artwork metadata from **Firebase Firestore** and downloads images from **Cloudflare R2** to the local `Documents/Artworks/` directory.
 2. `CardDatabase` (static struct) caches remote artwork metadata in `UserDefaults` and provides image loading from disk. It also manages all game state in `UserDefaults` (found cards, revealed cards, active pack, duplicates).
 3. Views read from `CardDatabase` directly — there are no ViewModels.
 
@@ -48,12 +48,12 @@ Keepsy is an iOS app (SwiftUI) where users open card packs of museum artworks an
 
 **Image loading (`ArtImageView`):**
 - Checks `NSCache` → bundle assets → `Documents/Artworks/` disk
-- Async load at `.utility` priority; listens for `ArtworkImageDownloaded` notification when S3 download completes in background
+- Async load at `.utility` priority; listens for `ArtworkImageDownloaded` notification when an image download completes in background
 
 **Backend:**
 - Firestore collection: `artworks` — fields: `title`, `artist`, `description`, `date`, `technique`, `dimensions`, `inventoryNumber`, `imageFilename`, `imageUrl`
 - `imageFilename` = `"{Percorso}.jpg"` (CSV Percorso column); `internalName` = filename without `.jpg`, used as the card's identity key throughout the app
-- Images hosted on S3 bucket `keepsy-art-images-rstudio` (us-east-2), publicly readable
+- Images hosted in the public Cloudflare R2 bucket `keepsy-art-images`.
 
 ## SwiftUI & State Rules
 

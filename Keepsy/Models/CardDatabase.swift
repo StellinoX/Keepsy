@@ -251,7 +251,7 @@ struct CardDatabase {
         // 2. Check local pre-fetched directory
         let fileURL = artworksDirectoryURL.appendingPathComponent("\(name).jpg")
         
-        // Ensure the file is a valid image size (S3 errors are 263 bytes)
+        // Ensure the downloaded file is large enough to be a valid image.
         let size = (try? FileManager.default.attributesOfItem(atPath: fileURL.path)[.size] as? Int) ?? 0
         guard size > 10000 else {
             try? FileManager.default.removeItem(at: fileURL)
